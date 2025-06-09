@@ -19,7 +19,7 @@ Easily run on both desktop and mobile (via ngrok for HTTPS tunneling).
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/your-username/webrtc-videochat-python.git
+git clone https://github.com/aatuodcrd/webrtc-videochat-python.git
 cd webrtc-videochat-python
 ```
 
