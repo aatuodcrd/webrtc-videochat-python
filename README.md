@@ -3,8 +3,6 @@
 A minimal peer-to-peer video chat web app built with **WebRTC**, **Flask**, and **Socket.IO**.  
 Works on desktop and mobile (via ngrok for HTTPS tunneling).
 
-> **This project is all about the vibe coding — simple, fun, and hands-on!**
-
 ---
 
 ## ✨ Features
@@ -47,7 +45,11 @@ Works on desktop and mobile (via ngrok for HTTPS tunneling).
     ```bash
     ngrok http 5050
     ```
-    Open the HTTPS URL (e.g. `https://xxxxx.ngrok.io`) on your devices.
+    Then restart the server allowing that origin, and open the HTTPS URL on your devices:
+    ```bash
+    ALLOWED_ORIGINS=https://xxxxx.ngrok-free.app python app.py
+    ```
+    By default the signaling server only accepts connections from its own origin.
 
 ---
 
@@ -58,6 +60,13 @@ Works on desktop and mobile (via ngrok for HTTPS tunneling).
 - STUN server (`stun.l.google.com`) negotiates external IP
 - Flask-SocketIO is the **signaling server** (offer/answer/ICE exchange)
 - Once connected, video streams directly between peers (P2P)
+
+---
+
+## ⚠️ Limitations
+
+- **STUN only, no TURN server.** Peers behind symmetric NAT or strict corporate/mobile networks may fail to connect. Add a TURN server (e.g. coturn) to `iceServers` in `templates/index.html` for reliable connectivity.
+- **One room, two peers.** Signaling broadcasts to every connected client; there are no rooms or authentication, so don't expose it publicly for long.
 
 ---
 
@@ -78,6 +87,7 @@ webrtc-videochat-python/
 ├── requirements.txt        # Python dependencies
 ├── templates/
 │   └── index.html          # WebRTC logic and UI
+├── LICENSE
 └── README.md
 ```
 
@@ -96,5 +106,5 @@ webrtc-videochat-python/
 
 ## 🧑‍💻 Author
 
-Created by **j.papontee** – feel free to use, modify, and share!
+Created by **j.papontee** – feel free to use, modify, and share under the [MIT License](LICENSE).
 

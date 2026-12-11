@@ -1,8 +1,13 @@
+import os
+
 from flask import Flask, render_template
 from flask_socketio import SocketIO, emit
 
 app = Flask(__name__)
-socketio = SocketIO(app, cors_allowed_origins="*")
+# Same-origin only by default. Behind ngrok, set ALLOWED_ORIGINS to your https tunnel URL
+# (comma-separated for several).
+origins = os.environ.get("ALLOWED_ORIGINS")
+socketio = SocketIO(app, cors_allowed_origins=origins.split(",") if origins else None)
 
 @app.route('/')
 def index():
